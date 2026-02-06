@@ -1,0 +1,122 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f3f6fb;
+  color: #233142;
+}
+
+.page {
+  max-width: 780px;
+  margin: 40px auto;
+  padding: 0 18px;
+}
+
+h1 {
+  margin: 0 0 18px;
+  font-size: 34px;
+  font-weight: 700;
+  color: #2b3b4f;
+}
+
+h2 {
+  margin: 26px 0 12px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #2b3b4f;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #e4e8f0;
+  border-radius: 6px;
+  padding: 18px;
+  box-shadow: 0 6px 18px rgba(20, 42, 74, 0.08);
+}
+
+.form { max-width: 420px; }
+.form-filter { max-width: 100%; }
+
+.field { margin-bottom: 12px; }
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #24364a;
+}
+
+input, select {
+  width: 100%;
+  height: 34px;
+  padding: 6px 10px;
+  border: 1px solid #d6dbe5;
+  border-radius: 4px;
+  outline: none;
+  background: #fff;
+}
+
+input:focus, select:focus { border-color: #6c87b7; }
+
+.btn {
+  border: none;
+  border-radius: 4px;
+  height: 34px;
+  padding: 0 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: #4f79ad;
+  color: #fff;
+}
+
+.btn-primary:hover { filter: brightness(0.95); }
+
+.btn-light {
+  background: #e9eef7;
+  color: #223;
+}
+
+.btn-light:hover { filter: brightness(0.97); }
+
+.card-table {
+  padding: 0;
+  overflow: hidden;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table thead th {
+  background: #4f79ad;
+  color: #fff;
+  text-align: left;
+  padding: 12px;
+  font-size: 13px;
+}
+
+.table tbody td {
+  padding: 12px;
+  border-top: 1px solid #e8ecf4;
+  font-size: 13px;
+}
+
+.actions { display: flex; gap: 8px; }
+
+.btn-success { background: #3fa45b; color: #fff; }
+.btn-danger { background: #b13a2f; color: #fff; }
+
+.btn-success:hover, .btn-danger:hover { filter: brightness(0.95); }
+
+.filter-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(160px, 1fr));
+  gap: 10px;
+  margin-top: 6px;
+}

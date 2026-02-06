@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="sr"><!--koristi srpski jezik -->
+  
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <!--vazno za telefon/responsive sirina stranice prati ekran-->
+
+  <title>Evidencija studenata</title> <!--gore se prikazuje u tabu browsera-->
+
+ 
+  <link rel="stylesheet" href="style.css" /> <!--povezuje html sa css href="style.css" traži fajl style.css u ISTOM FOLDERU gde je i index.html.-->
+</head>
+
+<body> <!--deo onoga sto vidim -->
+  <div class="page"> <!--veliku kutiju u koju stavljamo ceo sadržaj stranicu-->
+    <h1>Evidencija studenata</h1>
+
+    <!-- FORMA -->
+    <section class="card"> <!--napravi jednu vizuelnu karticu posle je podesavam u ccsu sa .card-->
+      <form class="form"> <!--kontejner za sva polja za unos-->
+
+        <!--polje za unos imena-->
+        <div class="field">
+          <label for="ime">Ime:</label>
+          <input id="ime" type="text" /> <!--id="ime" je jedinstveno ime tog polja-->
+        </div>
+
+        <!--polje za unos prezimena-->
+        <div class="field">
+          <label for="prezime">Prezime:</label>
+          <input id="prezime" type="text" />
+        </div>
+
+
+        <!--polje za unos br indeksa-->
+        <div class="field">
+          <label for="indeks">Broj indeksa:</label>
+          <input id="indeks" type="text" placeholder="2023/0001" /> <!--sivi primer unutar polja nije prava vrednost samo pomoc-->
+        </div>
+
+        <!--polje za unos proseka-->
+        <div class="field">
+          <label for="prosek">Prosek:</label>
+          <input id="prosek" type="number" step="0.01" min="6" max="10" placeholder="npr. 9.25" />
+        </div>
+        <div class="field">
+  <label for="godinaUnos">Godina studija:</label>
+  <select id="godinaUnos">
+    <option value="1">1. godina</option>
+    <option value="2">2. godina</option>
+    <option value="3">3. godina</option>
+    <option value="4">4. godina</option>
+  </select>
+</div>
+
+        <!--dugme vazno posle za javu -->
+        <button id="btnDodaj" type="button" class="btn btn-primary">Dodaj studenta</button><!--class="btn btn-primary" pravi ga plavim i lepim-->
+      </form>
+    </section>
+
+
+    <!-- LISTA STUDENATA -->
+    <h2>Lista studenata</h2>
+    <section class="card card-table"> <!--stavi tabelu u belu karticu sa senkom posle cu u cssu ulepsavati sa .card-table-->
+      <table class="table"> <!--pocetak tabele-->
+
+        <thead> <!--glava tabele uvek se prikazuje kao neki plavi deo-->
+          <tr> <!--jedan red pa izgleda ime  prezime  indeks  godina  prosek  akcije  -->
+            <th>Ime</th>
+            <th>Prezime</th>
+            <th>Indeks</th>
+            <th>Godina</th>
+            <th>Prosek</th>
+            <th>Akcije</th>
+          </tr>
+        </thead>
+
+        <!--deo gde će JavaScript kasnije ubacivati studente-->
+          
+       <tbody id="tabelaTelo"></tbody>
+
+      </table>
+    </section>
+
+    <!-- FILTERI -->
+    <h2>Filtriraj</h2>
+    <section class="card">
+      <form class="form form-filter">
+        <div class="field">
+          <label for="godina">Godina studija:</label>
+          <select id="godina">
+            <option value="sve">Sve</option>
+            <option value="1">1. godina</option>
+            <option value="2">2. godina</option>
+            <option value="3">3. godina</option>
+            <option value="4">4. godina</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="minprosek">Prosek veći od:</label>
+          <input id="minprosek" type="number" step="0.01" min="6" max="10" placeholder="npr. 8.00" />
+        </div>
+
+        <div class="filter-actions">
+          <button id="btnFilterGodina" type="button" class="btn btn-primary">Primeni godinu</button>
+          <button id="btnFilterProsek" type="button" class="btn btn-primary">Primeni prosek</button>
+          <button id="btnPrimeniSve" type="button" class="btn btn-primary">Primeni oba</button>
+          <button id="btnReset" type="button" class="btn btn-light">Reset</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
