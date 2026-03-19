@@ -120,3 +120,39 @@ input:focus, select:focus { border-color: #6c87b7; }
   gap: 10px;
   margin-top: 6px;
 }
+/* --- MODAL POPUP --- */
+.hidden { display: none; }
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 999;
+}
+
+.modal {
+  width: 100%;
+  max-width: 420px;
+  background: #fff;
+  border: 1px solid #e4e8f0;
+  border-radius: 10px;
+  padding: 18px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+}
+
+.modal h3 {
+  margin: 0 0 12px;
+  color: #2b3b4f;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+.modal-overlay.hidden { display: none !important; }

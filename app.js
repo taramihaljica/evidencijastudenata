@@ -1,6 +1,7 @@
 // 1) Hvatamo elemente
 //nadji mi elemnt iz htmla koji ima ovaj id da mogu da mu citam vrednost i reagujem na klik
 //documnent je ceo html
+
 const imeEl = document.getElementById("ime"); //imeEl je input polje iz forme ono sto unosim
 const prezimeEl = document.getElementById("prezime");
 const indeksEl = document.getElementById("indeks");
@@ -18,6 +19,18 @@ const btnFilterProsek = document.getElementById("btnFilterProsek");
 const btnPrimeniSve = document.getElementById("btnPrimeniSve");
 const btnReset = document.getElementById("btnReset");
 
+// --- MODAL ELEMENTI ---
+//modalOverlay je siva/tamna pozadina preko cele stranice, a modal je bela kutija u sredini
+const modalOverlay = document.getElementById("modalOverlay");
+const editImeEl = document.getElementById("editIme");
+const editPrezimeEl = document.getElementById("editPrezime");
+const editProsekEl = document.getElementById("editProsek");
+const editGodinaEl = document.getElementById("editGodina");
+const btnSacuvajIzmenu = document.getElementById("btnSacuvajIzmenu");
+const btnOtkaziIzmenu = document.getElementById("btnOtkaziIzmenu");
+
+let indeksKojiMenjamo = null; // pamti kog studenta menjamo (po indeksu)
+
 // 2) Storage
 const STORAGE_KEY = "studenti";
 let studenti = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
@@ -30,7 +43,7 @@ function sacuvaj() {
 
 // 4) Render tabele
 function renderTabela(lista) {
-  tabelaTelo.innerHTML = "";//brise da se ne bi duplirali podaci
+  tabelaTelo.innerHTML = ""; //brise da se ne bi duplirali podaci
 
   lista.forEach((s) => {
     const tr = document.createElement("tr"); //za svakog studenta pravi jedan red
@@ -50,9 +63,28 @@ function renderTabela(lista) {
     `;
     //dugme izmeni i obrisi moraju da zbaju kod studenta trebaju da menjaju/brisu zato na digme stavim data-indeks"${s.indeks}"
 
-
     tabelaTelo.appendChild(tr); //znaci ovaj red ubaci u tabelu
   });
+}
+
+// --- MODAL FUNKCIJE ---
+//otvori modal, upise trenutne vrednosti studenta u polja i prikaze popup
+function otvoriModalZaStudenta(s) {
+  indeksKojiMenjamo = s.indeks; //pamti kog menjamo
+
+  editImeEl.value = s.ime;
+  editPrezimeEl.value = s.prezime;
+  editProsekEl.value = s.prosek;
+  editGodinaEl.value = String(s.godina);
+
+  //skini hidden -> modal se pojavi
+  modalOverlay.classList.remove("hidden");
+}
+
+//zatvori modal i resetuje info kog menjamo
+function zatvoriModal() {
+  indeksKojiMenjamo = null;
+  modalOverlay.classList.add("hidden");
 }
 
 // 5) Reset forme unosa
@@ -113,58 +145,75 @@ btnDodaj.addEventListener("click", () => {
 });
 
 // 8) Obrisi / Izmeni
-// e je event ovj 
+// e je event ovj
 tabelaTelo.addEventListener("click", (e) => {
   const target = e.target;
 
   //iz htmla dugme obrisi izgleda ovako <button class="btn btn-danger" data-indeks="2023/0001">Obriši</button>
-  //ako ima btn danger obrisi 
+  //ako ima btn danger obrisi
   if (target.classList.contains("btn-danger")) {
-    const indeks = target.getAttribute("data-indeks"); //getattribute dobija tacnu vr za indeks i sad zna tacno kog studenta treba da brise 
-    studenti = studenti.filter(s => s.indeks !== indeks);//pravi se nova lista sa svim studentima koji nisu ovaj sto zelimo da ga obrisemo
-    //svi sem njega i zatim se takva tabela cuva 
+    const indeks = target.getAttribute("data-indeks"); //getattribute dobija tacnu vr za indeks i sad zna tacno kog studenta treba da brise
+    studenti = studenti.filter(s => s.indeks !== indeks); //pravi se nova lista sa svim studentima koji nisu ovaj sto zelimo da ga obrisemo
+    //svi sem njega i zatim se takva tabela cuva
     sacuvaj();
-    renderTabela(studenti);//opet cu nacrtati tu tabelu 
+    renderTabela(studenti); //opet cu nacrtati tu tabelu
+    return;
   }
 
   //u htmlu za izmeni izgleda ovako  <button class="btn btn-success" data-indeks="2023/0001">Izmeni</button>
   if (target.classList.contains("btn-success")) {
-  const indeks = target.getAttribute("data-indeks");
-  const s = studenti.find(x => x.indeks === indeks);
+    const indeks = target.getAttribute("data-indeks");
+    const s = studenti.find(x => x.indeks === indeks);
+    if (!s) return;
+
+    //umesto prompt, otvaramo modal (popup)
+    otvoriModalZaStudenta(s);
+  }
+});
+
+// --- DOGADJAJI ZA MODAL ---
+
+btnOtkaziIzmenu.addEventListener("click", zatvoriModal);
+
+// klik van prozora zatvara modal
+modalOverlay.addEventListener("click", (e) => {
+  if (e.target === modalOverlay) zatvoriModal();
+});
+
+btnSacuvajIzmenu.addEventListener("click", () => {
+  if (!indeksKojiMenjamo) return;
+
+  const s = studenti.find(x => x.indeks === indeksKojiMenjamo);
   if (!s) return;
 
-  const novoIme = prompt("Novo ime:", s.ime);
-  if (novoIme === null) return;
+  const novoIme = editImeEl.value.trim();
+  const novoPrezime = editPrezimeEl.value.trim();
+  const p = Number(editProsekEl.value);
+  const g = Number(editGodinaEl.value);
 
-  const novoPrezime = prompt("Novo prezime:", s.prezime);
-  if (novoPrezime === null) return;
+  if (!novoIme || !novoPrezime) {
+    alert("Popuni ime i prezime.");
+    return;
+  }
 
-  const noviProsek = prompt("Novi prosek (6-10):", String(s.prosek));
-  if (noviProsek === null) return;
-
-  const novaGodina = prompt("Nova godina studija (1-4):", String(s.godina));
-  if (novaGodina === null) return;
-
-  const p = Number(noviProsek);
   if (Number.isNaN(p) || p < 6 || p > 10) {
-    alert("Neispravan prosek.");
+    alert("Prosek mora biti između 6 i 10.");
     return;
   }
 
-  const g = Number(novaGodina);
   if (!Number.isInteger(g) || g < 1 || g > 4) {
-    alert("Godina mora biti ceo broj 1-4.");
+    alert("Godina mora biti 1-4.");
     return;
   }
 
-  s.ime = novoIme.trim();
-  s.prezime = novoPrezime.trim();
+  s.ime = novoIme;
+  s.prezime = novoPrezime;
   s.prosek = p;
   s.godina = g;
 
   sacuvaj();
   renderTabela(studenti);
-}
+  zatvoriModal();
 });
 
 // --- FILTER FUNKCIJE ---
@@ -209,7 +258,7 @@ function filtrirajOba() {
 }
 
 function resetFiltera() {
-  filterGodinaEl.value = "sve"; 
+  filterGodinaEl.value = "sve";
   filterMinProsekEl.value = "";
   renderTabela(studenti);
 }

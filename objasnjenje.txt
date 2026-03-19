@@ -1,0 +1,4 @@
+Umesto prompt prozora implementirali smo custom modal popup koji je deo HTML-a aplikacije.
+Modal omogućava unos svih podataka odjednom, bolji UX, lakšu validaciju i profesionalniji izgled aplikacije.
+Popup se dinamički prikazuje i skriva pomoću JavaScript-a i CSS klase hidden.
+
